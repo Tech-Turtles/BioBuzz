@@ -3,12 +3,11 @@ package org.firstinspires.ftc.teamcode.robot;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
-import org.firstinspires.ftc.teamcode.systems.Drive;
-import org.firstinspires.ftc.teamcode.systems.Intake;
-import org.firstinspires.ftc.teamcode.systems.Kicker;
-import org.firstinspires.ftc.teamcode.systems.Odometry;
-import org.firstinspires.ftc.teamcode.systems.Shooter;
-import org.firstinspires.ftc.teamcode.systems.Transfer;
+import org.firstinspires.ftc.teamcode.systems.drive.Drive;
+import org.firstinspires.ftc.teamcode.systems.digestive.Intake;
+import org.firstinspires.ftc.teamcode.systems.drive.Odometry;
+import org.firstinspires.ftc.teamcode.systems.digestive.Shooter;
+import org.firstinspires.ftc.teamcode.systems.digestive.Kickup;
 
 public class Robot {
     // robot variable declarations
@@ -19,9 +18,7 @@ public class Robot {
     public Odometry odometry;
     public Intake intake;
     public Shooter shooter;
-    public Transfer transfer;
-
-    public Kicker kicker;
+    public Kickup kickup;
 
     // declare Pose2D for position
     public Pose2D position;
@@ -37,8 +34,7 @@ public class Robot {
         this.drive = new Drive(this);
         this.intake = new Intake(this);
         this.shooter = new Shooter(this);
-        this.transfer = new Transfer(this);
-        this.kicker = new Kicker(this);
+        this.kickup = new Kickup(this);
     }
 
     /**
@@ -49,6 +45,6 @@ public class Robot {
         drive.stop();
         intake.stop();
         shooter.stop();
-        transfer.stop();
+        kickup.stop();
     }
 }

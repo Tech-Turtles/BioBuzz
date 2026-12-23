@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.systems;
+package org.firstinspires.ftc.teamcode.systems.drive;
 
 import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -25,15 +25,15 @@ public class Odometry {
         }
         @Config("Odometry - DeadWheel Mounting Constants")
         public static class Mounting {
-            public static double trackWidth = 158.75; // distance between left and right pods
-            public static double perpOffset = -146.05; // offset of perp pod from center
+            public static double trackWidth = 111.125; // distance between left and right pods
+            public static double perpOffset = -95.25; // offset of perp pod from center
         }
     }
     private double lastL, lastR, lastP;
     public Odometry(Robot robot) {
         // Define the deadwheels
         leftDeadWheel = robot.hardware.frontLeftDrive;
-        rightDeadWheel = robot.hardware.frontRightDrive;
+        rightDeadWheel = robot.hardware.kickupMotor;
         perpDeadWheel = robot.hardware.rearLeftDrive;
         // get last values
         lastL = (Constants.Directions.leftDeadWheelDirection * leftDeadWheel.getCurrentPosition());

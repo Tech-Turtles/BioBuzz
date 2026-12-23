@@ -1,13 +1,9 @@
 package org.firstinspires.ftc.teamcode.opmode.teleop.programs;
 
-import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.teamcode.opmode.autonomous.programs.ParkBot;
 import org.firstinspires.ftc.teamcode.opmode.teleop.TeleOpEx;
-import org.firstinspires.ftc.teamcode.systems.Shooter;
-import org.firstinspires.ftc.teamcode.utility.commands.IntakeCommand;
-import org.firstinspires.ftc.teamcode.opmode.OpModeEx.Alliance;
+import org.firstinspires.ftc.teamcode.systems.digestive.Shooter;
 
 @TeleOp(name = "GameBot", group = "Bot")
 public class GameBot extends TeleOpEx {
@@ -29,25 +25,13 @@ public class GameBot extends TeleOpEx {
         } else {
             robot.shooter.stop();
         }
-        robot.transfer.smartRun();
-
-        // autoaim code
-        if (input.getAutoAim(gamepad1)) {
-            robot.drive.autoAim(alliance);
-        }
+        robot.kickup.smartRun();
 
         // rpm code
         if (gamepad2.dpadUpWasPressed()) {
             Shooter.ShooterConsts.speed += 50;
         } else if (input.gamepad2.dpadDownWasPressed()) {
             Shooter.ShooterConsts.speed -= 50;
-        }
-
-        // kicker code
-        if (gamepad1.right_trigger_pressed) {
-            robot.kicker.setPositionOut();
-        } else {
-            robot.kicker.setPositionIn();
         }
 
         // odometry code

@@ -1,7 +1,6 @@
-package org.firstinspires.ftc.teamcode.systems;
+package org.firstinspires.ftc.teamcode.systems.drive;
 
 import com.acmerobotics.dashboard.config.Config;
-import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
@@ -15,11 +14,7 @@ import org.firstinspires.ftc.teamcode.utility.commands.DriveCommand;
 public class Drive {
 
     public static class Constants {
-        @Config("Drive AutoAim")
-        public static class AutoAim {
-            public static double x = 15;
-            public static double y = 10;
-        }
+
     }
 
     // Declare robot
@@ -139,38 +134,6 @@ public class Drive {
         fieldCentric(command, current);
 
         return there;
-    }
-
-    public void autoAim(OpModeEx.Alliance alliance) {
-
-        double targetX = Constants.AutoAim.x;
-        double targetY = Constants.AutoAim.y;
-        if (alliance == OpModeEx.Alliance.BLUE) {
-            targetX = -targetX;
-        }
-        if (robot.position.getY(DistanceUnit.MM) < 0) {
-            targetY = -targetY;
-        }
-
-        double dx = targetX - robot.position.getX(DistanceUnit.MM);
-        double dy = targetY - robot.position.getY(DistanceUnit.MM);
-
-        double twist = 0;
-
-        if (Math.hypot(dx, dy) > 50) {
-            double aimHeading = Math.atan2(dy, dx);
-            double errorH = AngleUnit.normalizeRadians(
-                    aimHeading - robot.position.getHeading(AngleUnit.RADIANS));
-
-            double deadband = Math.toRadians(2);
-            if (Math.abs(errorH) > deadband) {
-                double kH = 2.5, minTwist = 0.08, maxTwist = 0.6;
-                double mag = Range.clip(kH * Math.abs(errorH), minTwist, maxTwist);
-                twist = -Math.signum(errorH) * mag;
-            }
-        }
-
-        fieldCentric(new DriveCommand(0, 0, twist, 0.5), robot.position);
     }
 
     /**

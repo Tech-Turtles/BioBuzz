@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.utility.commands;
 
+import static java.lang.Math.abs;
+
 import org.firstinspires.ftc.teamcode.control.ControllerInput;
 
 public class IntakeCommand {
@@ -20,7 +22,7 @@ public class IntakeCommand {
             positive = false;
         }
         // store value
-        this.value = value;
+        this.value = abs(value);
     }
 
     public boolean getValidity() {

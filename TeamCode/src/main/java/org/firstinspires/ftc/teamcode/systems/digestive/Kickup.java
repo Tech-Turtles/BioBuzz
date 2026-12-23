@@ -1,30 +1,33 @@
-package org.firstinspires.ftc.teamcode.systems;
+package org.firstinspires.ftc.teamcode.systems.digestive;
 
 import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.hardware.CRServo;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 
 import org.firstinspires.ftc.teamcode.robot.Robot;
 
-public class Transfer {
-    public CRServo transferServo;
+public class Kickup {
+
+    public DcMotorEx kickupMotor;
     public Robot robot;
-    @Config("Transfer Speeds")
-    public static class TransferSpeeds {
+    @Config("Kickup Speeds")
+    public static class KickupSpeeds {
         // transfer speed here
         public static double speed = 1;
+        public static double threshold = 0.99;
     }
 
 
-    public Transfer(Robot robot) {
+    public Kickup(Robot robot) {
         // define transfer servo
-        this.transferServo = robot.hardware.transferServo;
+        this.kickupMotor = robot.hardware.kickupMotor;
         // store robot
         this.robot = robot;
     }
 
     public void run() {
         // run the servo
-        transferServo.setPower(TransferSpeeds.speed);
+        kickupMotor.setPower(KickupSpeeds.speed);
     }
 
     /**
@@ -33,7 +36,7 @@ public class Transfer {
      */
 
     public void smartRun() {
-        if (robot.shooter.getRPM() >= 0.99 * Shooter.ShooterConsts.speed) {
+        if (robot.shooter.getRPM() >= KickupSpeeds.threshold * Shooter.ShooterConsts.speed) {
             run();
         } else {
             stop();
@@ -42,6 +45,6 @@ public class Transfer {
 
     public void stop() {
         // stop the servo
-        transferServo.setPower(0);
+        kickupMotor.setPower(0);
     }
 }

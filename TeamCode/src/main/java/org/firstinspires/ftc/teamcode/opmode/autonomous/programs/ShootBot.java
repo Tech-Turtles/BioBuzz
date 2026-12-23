@@ -9,8 +9,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 import org.firstinspires.ftc.teamcode.opmode.autonomous.AutonomousEx;
-import org.firstinspires.ftc.teamcode.systems.Shooter;
-import org.firstinspires.ftc.teamcode.utility.commands.DriveCommand;
+import org.firstinspires.ftc.teamcode.systems.digestive.Shooter;
 
 
 @Autonomous(name = "ShootBot", group = "Bot")
@@ -144,7 +143,7 @@ public class ShootBot extends AutonomousEx {
         // run shooter
         robot.shooter.run();
         // smart run the transfer (only if shooter is up to speed)
-        robot.transfer.smartRun();
+        robot.kickup.smartRun();
         // dashboard
         dashboard();
     }

@@ -31,6 +31,7 @@ public class Handler {
     }
 
     public static Pose2D readPosition() throws  IOException {
+        writePosition(new Pose2D(DistanceUnit.MM, 0, 0, AngleUnit.RADIANS, 0));
         Pose2D position = new Pose2D(DistanceUnit.MM, 0, 0, AngleUnit.RADIANS, 0);
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
             String value;

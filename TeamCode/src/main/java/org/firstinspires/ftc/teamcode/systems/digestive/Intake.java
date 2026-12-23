@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.systems;
+package org.firstinspires.ftc.teamcode.systems.digestive;
 
 import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.hardware.CRServo;
@@ -10,7 +10,6 @@ import org.firstinspires.ftc.teamcode.utility.commands.IntakeCommand;
 public class Intake {
     // define the intake motor
     public DcMotorEx intakeMotor;
-    public CRServo intakeServo;
 
     public Robot robot;
 
@@ -18,14 +17,12 @@ public class Intake {
     public static class Constants {
         // speed mod
         public static double motorSpeed = 1;
-        public static double servoSpeed = 1;
 
     }
 
     public Intake(Robot robot) {
         // define intake motor
         intakeMotor = robot.hardware.intakeMotor;
-        intakeServo = robot.hardware.intakeServo;
     }
 
     public void smartIntake(IntakeCommand command) {
@@ -47,7 +44,6 @@ public class Intake {
 
     public void intake(double speed) {
         intakeMotor.setPower(Constants.motorSpeed * speed);
-        intakeServo.setPower(Constants.servoSpeed * speed);
     }
 
     /**
@@ -56,8 +52,7 @@ public class Intake {
      */
 
     public void outtake(double speed) {
-        intakeMotor.setPower(Constants.motorSpeed * speed);
-        intakeServo.setPower(Constants.servoSpeed * speed);
+        intakeMotor.setPower(-Constants.motorSpeed * speed);
     }
 
     /**
@@ -67,6 +62,5 @@ public class Intake {
 
     public void stop() {
         intakeMotor.setPower(0);
-        intakeServo.setPower(0);
     }
 }

@@ -22,10 +22,9 @@ public class Hardware {
     public DcMotorEx frontLeftDrive, frontRightDrive, rearLeftDrive, rearRightDrive;
 
     // declare system motors
-    public DcMotorEx intakeMotor, shooterMotor;
-    public CRServo intakeServo, transferServo;
+    public DcMotorEx intakeMotor, kickupMotor, shooterMotor;
 
-    public Servo kickerServo;
+    public Servo turretServo;
 
     // Declare IMU
     public IMU imu;
@@ -45,12 +44,11 @@ public class Hardware {
 
     private static final String shooterMotorName = "shooterMotor";
 
-    // Transfer servo
-    private static final String intakeServoName = "firstTransferServo";
-    private static final String transferServoName = "secondTransferServo";
+    // Transfer motor
+    private static final String kickupMotorName = "kickupMotor";
 
-    // Kicker servo
-    private static final String kickerServoName = "kickerServo";
+    // turret servo
+    private static final String turretServoName = "turretServo";
 
     // IMU name
     public static final String imuName = "imu";
@@ -60,11 +58,6 @@ public class Hardware {
     private static final RevHubOrientationOnRobot.UsbFacingDirection imuUsbDirection = RevHubOrientationOnRobot.UsbFacingDirection.UP;
     private static final IMU.Parameters imuPositioning = new IMU.Parameters(new RevHubOrientationOnRobot(imuLogoDirection, imuUsbDirection));
 
-    // Configurations of pinpoint
-    // This is the sideways distance of the Forward (x) pod. + is left of center, - is right of center
-    private static final double xOffset = 69.85;
-        // This is the forward/back distance of the Strafe (y) pod. + is forward of center, - is backward of center
-    private static final double yOffset = -142.875;
         // Simple unit selection
     DistanceUnit unit = DistanceUnit.MM;
 
@@ -85,12 +78,11 @@ public class Hardware {
         // Define shooter motor
         shooterMotor = map.get(DcMotorEx.class, Hardware.shooterMotorName);
 
-        // Define transfer servo
-        intakeServo = map.get(CRServo.class, Hardware.intakeServoName);
-        transferServo = map.get(CRServo.class, Hardware.transferServoName);
+        // Define transfer motor
+        kickupMotor = map.get(DcMotorEx.class, Hardware.kickupMotorName);
 
         // def kicker servo
-        kickerServo = map.get(Servo.class, Hardware.kickerServoName);
+        //turretServo = map.get(Servo.class, Hardware.turretServoName);
 
         // get IMU
         imu = map.get(IMU.class, Hardware.imuName);
@@ -116,8 +108,6 @@ public class Hardware {
         // Setup intake motor
         intakeMotor.setDirection(DcMotorSimple.Direction.FORWARD);
         intakeMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        // Setup intake servo
-        intakeServo.setDirection(DcMotorSimple.Direction.FORWARD);
 
         // Setup shooter mode
         shooterMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
@@ -125,9 +115,8 @@ public class Hardware {
         shooterMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         // Setup transfer servo
-        transferServo.setDirection(DcMotorSimple.Direction.REVERSE);
+        kickupMotor.setDirection(DcMotorSimple.Direction.REVERSE);
 
-        kickerServo.setDirection(Servo.Direction.FORWARD);
         // Configure shooter
         MotorConfigurationType shooterType = shooterMotor.getMotorType().clone();
         // Set TPR and max RPM

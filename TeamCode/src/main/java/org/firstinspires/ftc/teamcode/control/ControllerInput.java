@@ -45,7 +45,7 @@ public class ControllerInput {
 
         // Get drive values from the gamepad decidedly used for driving
         double forward = drivepad.left_stick_y;
-        double strafe = drivepad.left_stick_x;
+        double strafe = -drivepad.left_stick_x;
         double twist = -drivepad.right_stick_x;
 
         // Create DriveCommand to store these drive values
