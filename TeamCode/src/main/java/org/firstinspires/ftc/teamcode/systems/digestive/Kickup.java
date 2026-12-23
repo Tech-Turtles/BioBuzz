@@ -14,7 +14,7 @@ public class Kickup {
     public static class KickupSpeeds {
         // transfer speed here
         public static double speed = 1;
-        public static double threshold = 0.99;
+        public static double threshold = 0.95;
     }
 
 
@@ -31,7 +31,7 @@ public class Kickup {
     }
 
     /**
-     * Runs only if the shooter motor is close enough to it's target speed
+     * Runs only if the shooter motor is close enough to its target speed
      * @author Brantley
      */
 

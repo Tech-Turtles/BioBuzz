@@ -15,7 +15,7 @@ public class Shooter {
     @Config("Shooter Speeds")
     public static class ShooterConsts {
         // speed in rotations per minute
-        public static double speed = 3050;
+        public static double speed = 4000;
     }
 
     @Config("Shooter PID")

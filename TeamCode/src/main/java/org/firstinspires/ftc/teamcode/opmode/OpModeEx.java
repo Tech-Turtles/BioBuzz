@@ -108,7 +108,9 @@ public class OpModeEx extends OpMode {
         fieldOverlay.strokeLine(x, y, arrowX, arrowY);
 
         telemetry.addData("Alliance", alliance);
-        telemetry.addData("RPM", Shooter.ShooterConsts.speed);
+        telemetry.addData("RPM target", Shooter.ShooterConsts.speed);
+        telemetry.addData("RPM current", robot.shooter.getRPM());
+        telemetry.addData("Kickup power", robot.kickup.kickupMotor.getPower());
         telemetry.update();
 
 
