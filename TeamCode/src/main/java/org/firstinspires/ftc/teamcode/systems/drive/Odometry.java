@@ -25,7 +25,7 @@ public class Odometry {
         }
         @Config("Odometry - DeadWheel Mounting Constants")
         public static class Mounting {
-            public static double trackWidth = 111.125; // distance between left and right pods
+            public static double trackWidth = 111.4; // distance between left and right pods
             public static double perpOffset = -95.25; // offset of perp pod from center
         }
     }

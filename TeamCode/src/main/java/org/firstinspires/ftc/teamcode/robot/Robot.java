@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.robot;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
+import org.firstinspires.ftc.teamcode.systems.digestive.Turret;
 import org.firstinspires.ftc.teamcode.systems.drive.Drive;
 import org.firstinspires.ftc.teamcode.systems.digestive.Intake;
 import org.firstinspires.ftc.teamcode.systems.drive.Odometry;
@@ -20,12 +21,18 @@ public class Robot {
     public Shooter shooter;
     public Kickup kickup;
 
+    public Turret turret;
+
     // declare Pose2D for position
     public Pose2D position;
+
+    // angle for turret
+    public double angle;
 
     public Robot(HardwareMap map, Pose2D start) {
         // define start
         this.position = start;
+        this.angle = 0;
 
         // robot variable definitions
         this.hardware = new Hardware(map);
@@ -35,6 +42,7 @@ public class Robot {
         this.intake = new Intake(this);
         this.shooter = new Shooter(this);
         this.kickup = new Kickup(this);
+        this.turret = new Turret(this);
     }
 
     /**
@@ -46,5 +54,6 @@ public class Robot {
         intake.stop();
         shooter.stop();
         kickup.stop();
+        turret.stop();
     }
 }

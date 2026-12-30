@@ -62,25 +62,19 @@ public class ControllerInput {
      */
 
     public IntakeCommand getIntake(Gamepad intakepad) {
-        return (new IntakeCommand(intakepad.left_stick_y));
+        IntakeCommand command = new IntakeCommand(0);
+        if (intakepad.left_trigger_pressed) {
+            command = new IntakeCommand(intakepad.left_trigger);
+        } else if (intakepad.right_trigger_pressed) {
+            command = new IntakeCommand(-intakepad.right_trigger);
+        }
+
+        return (command);
     }
 
 
     public boolean getShooter(Gamepad shooterpad) {
-        return (shooterpad.left_trigger_pressed);
-    }
-
-    // game state input
-    public boolean getEndgame() {
-        // establish booleans
-        boolean endgameForGamepad1 = gamepad1.left_stick_button && gamepad1.right_stick_button;
-        boolean endgameForGamepad2 = gamepad2.left_stick_button && gamepad2.right_stick_button;
-        // now return final test
-        return (endgameForGamepad1 || endgameForGamepad2);
-    }
-
-    public boolean getAutoAim(Gamepad aimpad) {
-        return (aimpad.left_trigger_pressed);
+        return (shooterpad.left_bumper);
     }
 
     // pinpoint input

@@ -101,18 +101,31 @@ public class OpModeEx extends OpMode {
         double arrowX = x + robotRadius * Math.cos(heading);
         double arrowY = y + robotRadius * Math.sin(heading);
 
+        double turretX = x + robotRadius * Math.cos(robot.angle);
+        double turretY = y + robotRadius * Math.sin(robot.angle);
+
         // draw the robot's vector on the field
         fieldOverlay.setStrokeWidth(1);
+        // blue robot body
         fieldOverlay.setStroke("#3F51B5");
         fieldOverlay.strokeCircle(x, y, robotRadius);
         fieldOverlay.strokeLine(x, y, arrowX, arrowY);
+        // yellow turret angle
+        fieldOverlay.setStroke("#F2E418");
+        fieldOverlay.strokeLine(x, y, turretX, turretY);
+
 
         telemetry.addData("Alliance", alliance);
         telemetry.addData("RPM target", Shooter.ShooterConsts.speed);
         telemetry.addData("RPM current", robot.shooter.getRPM());
-        telemetry.addData("Kickup power", robot.kickup.kickupMotor.getPower());
         telemetry.update();
 
+        packet.put("RPM target", Shooter.ShooterConsts.speed);
+        packet.put("RPM current", robot.shooter.getRPM());
+
+        packet.put("X", robot.position.getX(DistanceUnit.MM));
+        packet.put("Y", robot.position.getY(DistanceUnit.MM));
+        packet.put("H / pi", robot.position.getHeading(AngleUnit.RADIANS) / Math.PI);
 
         // send packet
         dashboard.sendTelemetryPacket(packet);

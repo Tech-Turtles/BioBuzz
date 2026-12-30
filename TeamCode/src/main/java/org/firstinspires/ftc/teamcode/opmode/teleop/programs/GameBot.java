@@ -2,6 +2,9 @@ package org.firstinspires.ftc.teamcode.opmode.teleop.programs;
 
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 import org.firstinspires.ftc.teamcode.opmode.teleop.TeleOpEx;
 import org.firstinspires.ftc.teamcode.systems.digestive.Shooter;
 
@@ -29,10 +32,13 @@ public class GameBot extends TeleOpEx {
 
         // rpm code
         if (gamepad2.dpadUpWasPressed()) {
-            Shooter.ShooterConsts.speed += 50;
+            Shooter.ShooterConsts.speed += 100;
         } else if (input.gamepad2.dpadDownWasPressed()) {
-            Shooter.ShooterConsts.speed -= 50;
+            Shooter.ShooterConsts.speed -= 100;
         }
+
+        // turret code
+        robot.angle = robot.turret.aim(new Pose2D(DistanceUnit.MM, 0, 0, AngleUnit.RADIANS, 0));
 
         // odometry code
         if (input.getResetPosition(gamepad1)) {

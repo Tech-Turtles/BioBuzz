@@ -82,7 +82,7 @@ public class Hardware {
         kickupMotor = map.get(DcMotorEx.class, Hardware.kickupMotorName);
 
         // def kicker servo
-        //turretServo = map.get(Servo.class, Hardware.turretServoName);
+        turretServo = map.get(Servo.class, Hardware.turretServoName);
 
         // get IMU
         imu = map.get(IMU.class, Hardware.imuName);
@@ -112,7 +112,7 @@ public class Hardware {
         // Setup shooter mode
         shooterMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         shooterMotor.setDirection(DcMotorSimple.Direction.REVERSE);
-        shooterMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        //shooterMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         // Setup transfer servo
         kickupMotor.setDirection(DcMotorSimple.Direction.REVERSE);

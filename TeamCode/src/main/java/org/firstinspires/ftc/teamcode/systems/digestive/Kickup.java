@@ -30,6 +30,11 @@ public class Kickup {
         kickupMotor.setPower(KickupSpeeds.speed);
     }
 
+    public void out() {
+        // run the servo down slowly
+        kickupMotor.setPower(-0.5 * KickupSpeeds.speed);
+    }
+
     /**
      * Runs only if the shooter motor is close enough to its target speed
      * @author Brantley
