@@ -92,9 +92,9 @@ public class OpModeEx extends OpMode {
         Canvas fieldOverlay = packet.fieldOverlay();
 
         // get the odometry data
-        double x = robot.position.getX(DistanceUnit.INCH);
+        double x = -robot.position.getX(DistanceUnit.INCH);
         double y = robot.position.getY(DistanceUnit.INCH);
-        double heading = robot.position.getHeading(AngleUnit.RADIANS);
+        double heading = -robot.position.getHeading(AngleUnit.RADIANS);
 
         // get arrow x and y
         double robotRadius = 9;
@@ -114,12 +114,13 @@ public class OpModeEx extends OpMode {
         telemetry.addData("RPM current", robot.shooter.getRPM());
         telemetry.update();
 
+        packet.put("RPM minimum", Shooter.ShooterConsts.minimum);
         packet.put("RPM target", Shooter.ShooterConsts.speed);
         packet.put("RPM current", robot.shooter.getRPM());
 
         packet.put("X", robot.position.getX(DistanceUnit.MM));
         packet.put("Y", robot.position.getY(DistanceUnit.MM));
-        packet.put("H / pi", robot.position.getHeading(AngleUnit.RADIANS) / Math.PI);
+        packet.put("H", robot.position.getHeading(AngleUnit.RADIANS));
 
         // send packet
         dashboard.sendTelemetryPacket(packet);

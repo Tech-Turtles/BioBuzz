@@ -15,17 +15,17 @@ public class Shooter {
     @Config("Shooter Speeds")
     public static class ShooterConsts {
         // speed in rotations per minute
-        public static double speed = 3000;
-        public static double baseline = 0;
+        public static double speed = 3300;
+        public static double minimum = 0;
     }
 
     @Config("Shooter PID")
     public static class ShooterPIDConst {
         // PID values
-        public static double kP = 100;
-        public static double kI = 0;
-        public static double kD = 3.5;
-        public static double kF = 13;
+        public static double kP = 150;
+        public static double kI = 0.5;
+        public static double kD = 15;
+        public static double kF = 0;
     }
 
     /**
@@ -59,6 +59,6 @@ public class Shooter {
 
     public void stop() {
         // stop shooter motor
-        shooterMotor.setVelocity(0, AngleUnit.DEGREES);
+        shooterMotor.setVelocity(ShooterConsts.minimum, AngleUnit.DEGREES);
     }
 }
