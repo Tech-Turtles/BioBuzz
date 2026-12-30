@@ -125,6 +125,7 @@ public class OpModeEx extends OpMode {
 
         packet.put("X", robot.position.getX(DistanceUnit.MM));
         packet.put("Y", robot.position.getY(DistanceUnit.MM));
+        packet.put("H / pi", robot.position.getHeading(AngleUnit.RADIANS) / Math.PI);
 
         // send packet
         dashboard.sendTelemetryPacket(packet);

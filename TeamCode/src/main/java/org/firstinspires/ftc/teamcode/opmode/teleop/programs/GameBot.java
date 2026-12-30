@@ -38,7 +38,8 @@ public class GameBot extends TeleOpEx {
         }
 
         // turret code
-        robot.angle = robot.turret.aim(new Pose2D(DistanceUnit.MM, 0, 0, AngleUnit.RADIANS, 0));
+        robot.hardware.turretServo.setPosition(1);
+        //robot.angle = robot.turret.aim(new Pose2D(DistanceUnit.MM, 0, 0, AngleUnit.RADIANS, 0));
 
         // odometry code
         if (input.getResetPosition(gamepad1)) {

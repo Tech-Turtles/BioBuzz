@@ -14,7 +14,7 @@ public class Kickup {
     public static class KickupSpeeds {
         // transfer speed here
         public static double speed = 1;
-        public static double threshold = 0.95;
+        public static double threshold = 0.98;
     }
 
 

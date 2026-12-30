@@ -14,8 +14,8 @@ public class Odometry {
     public static class Constants {
         @Config("Odometry - DeadWheel Direction Constants")
         public static class Directions {
-            public static float leftDeadWheelDirection = -1;
-            public static float rightDeadWheelDirection = 1;
+            public static float leftDeadWheelDirection = 1;
+            public static float rightDeadWheelDirection = -1;
             public static float perpDeadWheelDirection = 1;
         }
         @Config("Odometry - DeadWheel Hardware Constants")
@@ -32,8 +32,8 @@ public class Odometry {
     private double lastL, lastR, lastP;
     public Odometry(Robot robot) {
         // Define the deadwheels
-        leftDeadWheel  = robot.hardware.kickupMotor;
-        rightDeadWheel = robot.hardware.frontLeftDrive;
+        leftDeadWheel = robot.hardware.frontLeftDrive;
+        rightDeadWheel = robot.hardware.kickupMotor;
         perpDeadWheel = robot.hardware.rearLeftDrive;
         // get last values
         lastL = (Constants.Directions.leftDeadWheelDirection * leftDeadWheel.getCurrentPosition());
