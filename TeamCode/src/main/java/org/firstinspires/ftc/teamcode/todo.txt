@@ -1,1 +1,2 @@
 ./gradlew :TeamCode:deploySloth --offline
+gradlew.bat :TeamCode:deploySloth --offline
