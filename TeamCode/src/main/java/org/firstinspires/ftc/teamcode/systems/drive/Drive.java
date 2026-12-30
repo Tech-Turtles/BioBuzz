@@ -77,7 +77,6 @@ public class Drive {
         hardware.rearRightDrive.setPower(rr / scale);
     }
 
-    // here come the methods meant to be used in auto as a sort of psuedo road runner
     public boolean straightToXY(Pose2D current, Pose2D target) {
 
         // current pos

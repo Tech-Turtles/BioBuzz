@@ -14,8 +14,8 @@ public class Odometry {
     public static class Constants {
         @Config("Odometry - DeadWheel Direction Constants")
         public static class Directions {
-            public static float leftDeadWheelDirection = 1;
-            public static float rightDeadWheelDirection = -1;
+            public static float leftDeadWheelDirection = -1;
+            public static float rightDeadWheelDirection = 1;
             public static float perpDeadWheelDirection = 1;
         }
         @Config("Odometry - DeadWheel Hardware Constants")
@@ -69,7 +69,7 @@ public class Odometry {
         double changeInY = dx * Math.sin(pos.getHeading(AngleUnit.RADIANS)) + dy * Math.cos(pos.getHeading(AngleUnit.RADIANS));
         double changeInHeading = dTheta;
 
-        Pose2D position = new Pose2D(DistanceUnit.MM, pos.getX(DistanceUnit.MM) + changeInX, pos.getY(DistanceUnit.MM) + changeInY, AngleUnit.RADIANS, pos.getHeading(AngleUnit.RADIANS) + changeInHeading);
+        Pose2D position = new Pose2D(DistanceUnit.MM, pos.getX(DistanceUnit.MM) + changeInX, pos.getY(DistanceUnit.MM) + changeInY, AngleUnit.RADIANS, pos.getHeading(AngleUnit.RADIANS) - changeInHeading);
 
         return (position);
 

@@ -93,16 +93,13 @@ public class OpModeEx extends OpMode {
 
         // get the odometry data
         double x = robot.position.getX(DistanceUnit.INCH);
-        double y = -robot.position.getY(DistanceUnit.INCH);
-        double heading = -robot.position.getHeading(AngleUnit.RADIANS);
+        double y = robot.position.getY(DistanceUnit.INCH);
+        double heading = robot.position.getHeading(AngleUnit.RADIANS);
 
         // get arrow x and y
         double robotRadius = 9;
         double arrowX = x + robotRadius * Math.cos(heading);
         double arrowY = y + robotRadius * Math.sin(heading);
-
-        double turretX = x + robotRadius * Math.cos(-robot.angle);
-        double turretY = y + robotRadius * Math.sin(-robot.angle);
 
         // draw the robot's vector on the field
         fieldOverlay.setStrokeWidth(1);
@@ -110,9 +107,6 @@ public class OpModeEx extends OpMode {
         fieldOverlay.setStroke("#3F51B5");
         fieldOverlay.strokeCircle(x, y, robotRadius);
         fieldOverlay.strokeLine(x, y, arrowX, arrowY);
-        // yellow turret angle
-        fieldOverlay.setStroke("#F2E418");
-        fieldOverlay.strokeLine(x, y, turretX, turretY);
 
 
         telemetry.addData("Alliance", alliance);

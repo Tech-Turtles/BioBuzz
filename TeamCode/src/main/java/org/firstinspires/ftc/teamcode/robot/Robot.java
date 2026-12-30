@@ -26,13 +26,9 @@ public class Robot {
     // declare Pose2D for position
     public Pose2D position;
 
-    // angle for turret
-    public double angle;
-
     public Robot(HardwareMap map, Pose2D start) {
         // define start
         this.position = start;
-        this.angle = 0;
 
         // robot variable definitions
         this.hardware = new Hardware(map);
