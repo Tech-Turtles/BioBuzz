@@ -17,13 +17,14 @@ public class Turret {
 
     Robot robot;
 
-    @Config("Turret Angles")
-    public static class ShooterConsts {
-        // turret 0 input angle (rad)
-        public static double zero_pos = 7*Math.PI/4;
-        // turret 1 input angle (rad)
-        public static double one_pos = 5*Math.PI/4;
+    @Config("Turret Constants")
+    public static class TurretConsts {
+        public static double zero_pos = 5 * Math.PI / 4; // turret angle at servo 0 (back-right)
+        public static double one_pos  = 3 * Math.PI / 4; // turret angle at servo 1 (back-left)
+        public static double center     = Math.PI;       // straight back
+        public static double half_range = Math.PI / 4;   // 45 deg each way
     }
+
 
     /**
      * Creates a shooter
@@ -39,18 +40,27 @@ public class Turret {
     }
 
     public double aim(Pose2D target) {
-        // def position
         Pose2D position = robot.position;
+        double heading = position.getHeading(AngleUnit.RADIANS);
 
-        // get desired angle
-        double angle = Math.atan2(target.getX(DistanceUnit.MM) - position.getX(DistanceUnit.MM), target.getY(DistanceUnit.MM) - position.getX(DistanceUnit.MM));
+        double dx = target.getX(DistanceUnit.MM) - position.getX(DistanceUnit.MM);
+        double dy = target.getY(DistanceUnit.MM) - position.getY(DistanceUnit.MM);
 
+        // angle to target, relative to the robot
+        double relative = Math.atan2(dy, dx) - heading;
 
-        return angle;
+        // offset from straight back, wrapped to [-pi, pi], then limited
+        double offset = AngleUnit.normalizeRadians(relative - TurretConsts.center);
+        offset = Math.max(-TurretConsts.half_range, Math.min(TurretConsts.half_range, offset));
+        double turretAngle = TurretConsts.center + offset;
+
+        turretServo.setPosition((turretAngle - TurretConsts.zero_pos) / (TurretConsts.one_pos - TurretConsts.zero_pos));
+
+        // field angle the turret is really pointing, for the yellow line
+        return heading + turretAngle;
     }
-
     public void stop() {
         // stop shooter motor
-        turretServo.setPosition(0.5);
+        turretServo.setPosition(0);
     }
 }
