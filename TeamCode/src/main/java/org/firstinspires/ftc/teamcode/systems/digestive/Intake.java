@@ -7,9 +7,12 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import org.firstinspires.ftc.teamcode.robot.Robot;
 import org.firstinspires.ftc.teamcode.utility.commands.IntakeCommand;
 
+import dev.frozenmilk.util.collections.Cons;
+
 public class Intake {
     // define the intake motor
     public DcMotorEx intakeMotor;
+    public DcMotorEx kickupMotor;
 
     public Robot robot;
 
@@ -23,6 +26,7 @@ public class Intake {
     public Intake(Robot robot) {
         // define intake motor
         intakeMotor = robot.hardware.intakeMotor;
+        kickupMotor = robot.hardware.kickupMotor;
     }
 
     public void smartIntake(IntakeCommand command) {
@@ -44,6 +48,7 @@ public class Intake {
 
     public void intake(double speed) {
         intakeMotor.setPower(Constants.motorSpeed * speed);
+        kickupMotor.setPower(-Constants.motorSpeed * speed);
     }
 
     /**
@@ -53,6 +58,7 @@ public class Intake {
 
     public void outtake(double speed) {
         intakeMotor.setPower(-Constants.motorSpeed * speed);
+        kickupMotor.setPower(-Constants.motorSpeed * speed);
     }
 
     /**

@@ -22,10 +22,10 @@ public class Shooter {
     @Config("Shooter PID")
     public static class ShooterPIDConst {
         // PID values
-        public static double kP = 150;
+        public static double kP = 155;
         public static double kI = 0.5;
         public static double kD = 15;
-        public static double kF = 0;
+        public static double kF = 10;
     }
 
     /**
