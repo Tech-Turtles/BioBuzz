@@ -40,7 +40,7 @@ public class Turret {
 
     public double aim(Pose2D target) {
         Pose2D position = robot.position;
-        double heading = position.getHeading(AngleUnit.RADIANS);
+        double heading = -position.getHeading(AngleUnit.RADIANS);
 
         double dx = target.getX(DistanceUnit.MM) - position.getX(DistanceUnit.MM);
         double dy = target.getY(DistanceUnit.MM) - position.getY(DistanceUnit.MM);

@@ -69,7 +69,7 @@ public class Odometry {
         double changeInY = dx * Math.sin(pos.getHeading(AngleUnit.RADIANS)) + dy * Math.cos(pos.getHeading(AngleUnit.RADIANS));
         double changeInHeading = dTheta;
 
-        Pose2D position = new Pose2D(DistanceUnit.MM, pos.getX(DistanceUnit.MM) + changeInX, pos.getY(DistanceUnit.MM) + changeInY, AngleUnit.RADIANS, pos.getHeading(AngleUnit.RADIANS) - changeInHeading);
+        Pose2D position = new Pose2D(DistanceUnit.MM, pos.getX(DistanceUnit.MM) - changeInX, pos.getY(DistanceUnit.MM) + changeInY, AngleUnit.RADIANS, pos.getHeading(AngleUnit.RADIANS) - changeInHeading);
 
         return (position);
 

@@ -92,7 +92,7 @@ public class OpModeEx extends OpMode {
         Canvas fieldOverlay = packet.fieldOverlay();
 
         // get the odometry data
-        double x = -robot.position.getX(DistanceUnit.INCH);
+        double x = robot.position.getX(DistanceUnit.INCH);
         double y = robot.position.getY(DistanceUnit.INCH);
         double heading = -robot.position.getHeading(AngleUnit.RADIANS);
 

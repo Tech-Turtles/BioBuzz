@@ -37,6 +37,7 @@ public class GameBot extends TeleOpEx {
             Shooter.ShooterConsts.speed -= 50;
         }
 
+
         // odometry code
         if (input.getResetPosition(gamepad1)) {
             robot.position = robot.odometry.resetHeading(robot.position);
