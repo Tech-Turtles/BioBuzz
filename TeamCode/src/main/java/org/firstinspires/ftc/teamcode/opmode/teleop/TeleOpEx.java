@@ -17,4 +17,10 @@ public class TeleOpEx extends OpModeEx {
         // get from file
         return Handler.readPosition();
     }
+
+    @Override
+    public Alliance setAlliance() throws IOException {
+        // get from file
+        return Handler.readAlliance();
+    }
 }

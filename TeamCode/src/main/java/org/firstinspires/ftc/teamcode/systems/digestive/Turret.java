@@ -9,6 +9,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
+import org.firstinspires.ftc.teamcode.opmode.OpModeEx;
 import org.firstinspires.ftc.teamcode.robot.Robot;
 
 public class Turret {
@@ -58,6 +59,30 @@ public class Turret {
 
         // field angle the turret is really pointing, for the yellow line
         return heading + turretAngle;
+    }
+
+    public void aimHive(OpModeEx.Alliance alliance) {
+        // def y
+        double y = robot.position.getY(DistanceUnit.INCH);
+        if (alliance == OpModeEx.Alliance.BLUE) {
+            // here, x is negative
+            if (y > 0) {
+                Pose2D target = new Pose2D(DistanceUnit.INCH, -12.5, 14.5, AngleUnit.RADIANS, 0);
+                aim(target);
+            } else if (y < 0) {
+                Pose2D target = new Pose2D(DistanceUnit.INCH, -12.5, -14.5, AngleUnit.RADIANS, 0);
+                aim(target);
+            }
+        } else if (alliance == OpModeEx.Alliance.RED) {
+            // here, x is positive
+            if (y > 0) {
+                Pose2D target = new Pose2D(DistanceUnit.INCH, 12.5, 14.5, AngleUnit.RADIANS, 0);
+                aim(target);
+            } else if (y < 0) {
+                Pose2D target = new Pose2D(DistanceUnit.INCH, 12.5, -14.5, AngleUnit.RADIANS, 0);
+                aim(target);
+            }
+        }
     }
 
     public void stop() {

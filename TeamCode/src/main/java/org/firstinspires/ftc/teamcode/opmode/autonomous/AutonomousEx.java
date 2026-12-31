@@ -64,6 +64,12 @@ AutonomousEx extends OpModeEx {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+
+        try {
+            Handler.writeAlliance(alliance);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     public void stateMachine() {

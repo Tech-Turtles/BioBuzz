@@ -41,6 +41,11 @@ public class OpModeEx extends OpMode {
         return (new Pose2D(DistanceUnit.MM, 0, 0, AngleUnit.RADIANS, 0));
     }
 
+    public Alliance setAlliance() throws IOException {
+        // return the blue alliance
+        return Alliance.BLUE;
+    }
+
     @Override
     public void init() {
         // Define robot
@@ -51,8 +56,6 @@ public class OpModeEx extends OpMode {
         }
         input = new ControllerInput(gamepad1, gamepad2);
         output = new ControllerOutput(gamepad1, gamepad2);
-        // def alliance to be blue
-        alliance = Alliance.BLUE;
     }
 
     @Override

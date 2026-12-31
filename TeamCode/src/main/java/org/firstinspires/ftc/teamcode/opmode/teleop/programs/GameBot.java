@@ -37,10 +37,16 @@ public class GameBot extends TeleOpEx {
             Shooter.ShooterConsts.speed -= 50;
         }
 
+        // turret code - TESTING TESTING TESTING
+        if (gamepad2.right_bumper) {
+            robot.turret.aimHive(alliance);
+        } else {
+            robot.hardware.turretServo.setPosition(0.5);
+        }
 
         // odometry code
         if (input.getResetPosition(gamepad1)) {
-            robot.position = robot.odometry.resetHeading(robot.position);
+            robot.position = robot.odometry.resetPositionCorner(alliance);
         }
     }
 

@@ -4,6 +4,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 import org.firstinspires.ftc.robotcore.internal.system.AppUtil;
+import org.firstinspires.ftc.teamcode.opmode.OpModeEx;
 import org.firstinspires.ftc.teamcode.opmode.autonomous.programs.ShootBot;
 
 import java.io.BufferedReader;
@@ -14,10 +15,11 @@ import java.io.FileWriter;
 import java.io.IOException;
 
 public class Handler {
-    private static final File file = new File(AppUtil.FIRST_FOLDER, "position.txt");
+    private static final File positionFile = new File(AppUtil.FIRST_FOLDER, "position.txt");
+    private static final File allianceFile = new File(AppUtil.FIRST_FOLDER, "alliance.txt");
 
     public static void writePosition(Pose2D position) throws IOException {
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(file))) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(positionFile))) {
             // position x
             writer.write(String.valueOf(position.getX(DistanceUnit.MM)));
             writer.newLine();
@@ -30,10 +32,17 @@ public class Handler {
         }
     }
 
+    public static void writeAlliance(OpModeEx.Alliance alliance) throws IOException {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(allianceFile))) {
+            // position alliance
+            writer.write(String.valueOf(alliance));
+            writer.newLine();
+        }
+    }
+
     public static Pose2D readPosition() throws  IOException {
-        writePosition(new Pose2D(DistanceUnit.MM, 0, 0, AngleUnit.RADIANS, 0));
         Pose2D position = new Pose2D(DistanceUnit.MM, 0, 0, AngleUnit.RADIANS, 0);
-        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(positionFile))) {
             String value;
             // position x
             if ((value = reader.readLine()) != null) {
@@ -49,5 +58,17 @@ public class Handler {
             }
         }
         return position;
+    }
+
+    public static OpModeEx.Alliance readAlliance() throws  IOException {
+        OpModeEx.Alliance alliance = OpModeEx.Alliance.BLUE;
+        try (BufferedReader reader = new BufferedReader(new FileReader(positionFile))) {
+            String value;
+            // alliance
+            if ((value = reader.readLine()) != null) {
+                alliance = OpModeEx.Alliance.valueOf(value.trim());
+            }
+        }
+        return alliance;
     }
 }

@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
+import org.firstinspires.ftc.teamcode.opmode.OpModeEx;
 import org.firstinspires.ftc.teamcode.robot.Robot;
 
 public class Odometry {
@@ -79,7 +80,11 @@ public class Odometry {
         return new Pose2D(DistanceUnit.MM, 0, 0, AngleUnit.RADIANS, 0);
     }
 
-    public Pose2D resetHeading(Pose2D position) {
-        return new Pose2D(DistanceUnit.MM, position.getX(DistanceUnit.MM), position.getY(DistanceUnit.MM), AngleUnit.RADIANS, 0);
+    public Pose2D resetPositionCorner(OpModeEx.Alliance alliance) {
+        if (alliance == OpModeEx.Alliance.BLUE) {
+            return new Pose2D(DistanceUnit.INCH, -62.5, -62.5, AngleUnit.DEGREES, -90);
+        } else {
+            return new Pose2D(DistanceUnit.INCH, 62.5, 62.5, AngleUnit.DEGREES, 90);
+        }
     }
 }

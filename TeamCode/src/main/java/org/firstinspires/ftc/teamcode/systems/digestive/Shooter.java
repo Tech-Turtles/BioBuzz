@@ -15,16 +15,16 @@ public class Shooter {
     @Config("Shooter Speeds")
     public static class ShooterConsts {
         // speed in rotations per minute
-        public static double speed = 3300;
+        public static double speed = 3200;
         public static double minimum = 0;
     }
 
     @Config("Shooter PID")
     public static class ShooterPIDConst {
         // PID values
-        public static double kP = 155;
+        public static double kP = 180;
         public static double kI = 0.5;
-        public static double kD = 15;
+        public static double kD = 35;
         public static double kF = 10;
     }
 
