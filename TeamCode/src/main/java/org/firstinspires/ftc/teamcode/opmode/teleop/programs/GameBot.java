@@ -32,9 +32,9 @@ public class GameBot extends TeleOpEx {
 
         // rpm code
         if (gamepad2.dpadUpWasPressed()) {
-            Shooter.ShooterConsts.speed += 100;
+            Shooter.ShooterConsts.speed += 50;
         } else if (input.gamepad2.dpadDownWasPressed()) {
-            Shooter.ShooterConsts.speed -= 100;
+            Shooter.ShooterConsts.speed -= 50;
         }
 
         // odometry code

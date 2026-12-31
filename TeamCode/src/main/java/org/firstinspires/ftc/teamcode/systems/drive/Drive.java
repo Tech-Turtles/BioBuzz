@@ -13,10 +13,6 @@ import org.firstinspires.ftc.teamcode.utility.commands.DriveCommand;
 
 public class Drive {
 
-    public static class Constants {
-
-    }
-
     // Declare robot
     public Robot robot;
 

@@ -48,7 +48,6 @@ public class Intake {
 
     public void intake(double speed) {
         intakeMotor.setPower(Constants.motorSpeed * speed);
-        kickupMotor.setPower(-Constants.motorSpeed * speed);
     }
 
     /**
