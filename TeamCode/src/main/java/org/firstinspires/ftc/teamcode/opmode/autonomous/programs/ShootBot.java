@@ -12,6 +12,9 @@ import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 import org.firstinspires.ftc.teamcode.opmode.autonomous.AutonomousEx;
 import org.firstinspires.ftc.teamcode.systems.digestive.Shooter;
 import org.firstinspires.ftc.teamcode.utility.commands.DriveCommand;
+import org.firstinspires.ftc.teamcode.utility.handling.Handler;
+
+import java.io.IOException;
 
 import dev.frozenmilk.util.collections.Cons;
 
@@ -33,38 +36,38 @@ public class ShootBot extends AutonomousEx {
 
         @Config("Shoot Autonomous - Start Constants")
         public static class Start {
-            public static double x = -23+9;
-            public static double y = -70+9;
+            public static double x = 24-8;
+            public static double y = 70-8;
             public static double h = Math.toRadians(-90);
         }
 
         @Config("Shoot Autonomous - Position Constants")
         public static class Position {
             public static double x = 0;
-            public static double y = 1;
+            public static double y = 0.45;
             public static double h = 0;
             public static double t = 0.5;
         }
 
         @Config("Shoot Autonomous - Shoot Constants")
         public static class Shoot {
-            public static double t = 12;
+            public static double t = 6;
         }
 
         @Config("Shoot Autonomous - Maneuver Constants")
         public static class Maneuver {
-            public static double x = -1;
+            public static double x = 0.5;
             public static double y = 0;
-            public static double h = 1;
-            public static double t = 0.75;
+            public static double h = 0;
+            public static double t = 0.9;
         }
 
         @Config("Shoot Autonomous - Park Constants")
         public static class Park {
-            public static double x = 1;
-            public static double y = -0.1;
+            public static double x = 0.2;
+            public static double y = 0.5;
             public static double h = 0;
-            public static double t = 1;
+            public static double t = 1.7;
         }
     }
 
@@ -183,8 +186,6 @@ public class ShootBot extends AutonomousEx {
         robot.shooter.run();
         // smart run the transfer (only if shooter is up to speed)
         robot.kickup.smartRun();
-        // turret aim
-        robot.turret.aimHive(alliance);
         // dashboard
         dashboard();
     }
@@ -202,6 +203,26 @@ public class ShootBot extends AutonomousEx {
         DriveCommand command = new DriveCommand(Constants.Park.x, Constants.Park.y, Constants.Park.h, 1);
         robot.drive.fieldCentric(command, robot.position);
 
+    }
+
+    @Override
+    public void stop() {
+        super.stop();
+        // Stop motors
+        robot.stopAll();
+
+        // write position to file
+        try {
+            Handler.writePosition(robot.position);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+        try {
+            Handler.writeAlliance(alliance);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 }
 
