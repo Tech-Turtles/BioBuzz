@@ -36,17 +36,17 @@ public class ShootBot extends AutonomousEx {
 
         @Config("Shoot Autonomous - Start Constants")
         public static class Start {
-            public static double x = 24-8;
-            public static double y = 70-8;
+            public static double x = 24-9;
+            public static double y = 70-9;
             public static double h = Math.toRadians(-90);
         }
 
         @Config("Shoot Autonomous - Position Constants")
         public static class Position {
             public static double x = 0;
-            public static double y = 0.45;
+            public static double y = 0.8;
             public static double h = 0;
-            public static double t = 0.5;
+            public static double t = 0.35;
         }
 
         @Config("Shoot Autonomous - Shoot Constants")
@@ -64,10 +64,10 @@ public class ShootBot extends AutonomousEx {
 
         @Config("Shoot Autonomous - Park Constants")
         public static class Park {
-            public static double x = 0.2;
+            public static double x = 0.1;
             public static double y = 0.5;
             public static double h = 0;
-            public static double t = 1.7;
+            public static double t = 1.8;
         }
     }
 
@@ -186,6 +186,7 @@ public class ShootBot extends AutonomousEx {
         robot.shooter.run();
         // smart run the transfer (only if shooter is up to speed)
         robot.kickup.smartRun();
+        robot.turret.aimHive(Alliance.BLUE);
         // dashboard
         dashboard();
     }

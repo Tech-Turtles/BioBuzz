@@ -100,7 +100,8 @@ public class OpModeEx extends OpMode {
         // create the stuff
         TelemetryPacket packet = new TelemetryPacket();
         Canvas fieldOverlay = packet.fieldOverlay();
-
+        fieldOverlay.drawImage("images/biobuzz_field.png", 0, 0, 144, 144);
+        field
         // get the odometry data
         double x = robot.position.getX(DistanceUnit.INCH);
         double y = robot.position.getY(DistanceUnit.INCH);

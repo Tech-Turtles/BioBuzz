@@ -13,8 +13,8 @@ public class Kickup {
     @Config("Kickup Speeds")
     public static class KickupSpeeds {
         // transfer speed here
-        public static double speed = 1;
-        public static double threshold = 0.98;
+        public static double speed = 0.6;
+        public static double threshold = 0.99;
     }
 
 
