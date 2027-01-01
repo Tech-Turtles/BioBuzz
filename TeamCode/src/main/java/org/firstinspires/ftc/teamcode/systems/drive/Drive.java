@@ -85,7 +85,7 @@ public class Drive {
         double errorX = targetX - x;
         double errorY = targetY - y;
 
-        double heading = current.getHeading(AngleUnit.RADIANS);
+        double heading = -current.getHeading(AngleUnit.RADIANS);
         double targetHeading = target.getHeading(AngleUnit.RADIANS);
 
         double errorH = AngleUnit.normalizeRadians(targetHeading - heading); // wraps to [-π, π]

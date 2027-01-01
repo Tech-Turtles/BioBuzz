@@ -66,7 +66,7 @@ public class Handler {
             String value;
             // alliance
             if ((value = reader.readLine()) != null) {
-                alliance = OpModeEx.Alliance.valueOf(value.trim());
+                alliance = OpModeEx.Alliance.valueOf(value);
             }
         }
         return alliance;

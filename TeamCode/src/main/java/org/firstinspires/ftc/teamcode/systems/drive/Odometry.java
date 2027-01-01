@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.systems.drive;
 
 import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.Gamepad;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
@@ -31,6 +32,8 @@ public class Odometry {
         }
     }
     private double lastL, lastR, lastP;
+
+    private Robot robot;
     public Odometry(Robot robot) {
         // Define the deadwheels
         leftDeadWheel = robot.hardware.frontLeftDrive;
@@ -40,6 +43,8 @@ public class Odometry {
         lastL = (Constants.Directions.leftDeadWheelDirection * leftDeadWheel.getCurrentPosition());
         lastR = (Constants.Directions.rightDeadWheelDirection * rightDeadWheel.getCurrentPosition());
         lastP = (Constants.Directions.perpDeadWheelDirection * perpDeadWheel.getCurrentPosition());
+
+        this.robot = robot;
     }
 
     public Pose2D getPosition(Pose2D pos) {
@@ -80,11 +85,29 @@ public class Odometry {
         return new Pose2D(DistanceUnit.MM, 0, 0, AngleUnit.RADIANS, 0);
     }
 
-    public Pose2D resetPositionCorner(OpModeEx.Alliance alliance) {
+    public Pose2D resetCorner(OpModeEx.Alliance alliance) {
         if (alliance == OpModeEx.Alliance.BLUE) {
-            return new Pose2D(DistanceUnit.INCH, -62.5, -62.5, AngleUnit.DEGREES, -90);
+            return new Pose2D(DistanceUnit.INCH, -63, -62.5, AngleUnit.DEGREES, -90);
         } else {
-            return new Pose2D(DistanceUnit.INCH, 62.5, 62.5, AngleUnit.DEGREES, 90);
+            return new Pose2D(DistanceUnit.INCH, 63, 62.5, AngleUnit.DEGREES, 90);
         }
+    }
+
+    public Pose2D resetHive(OpModeEx.Alliance alliance) {
+        Pose2D newPosition = new Pose2D(DistanceUnit.INCH, robot.position.getX(DistanceUnit.INCH), robot.position.getY(DistanceUnit.INCH), AngleUnit.DEGREES, robot.position.getHeading(AngleUnit.DEGREES));
+        if (alliance == OpModeEx.Alliance.BLUE) {
+            if (robot.position.getY(DistanceUnit.INCH) < 0) {
+                newPosition = new Pose2D(DistanceUnit.INCH, -24+7.5, -70+10, AngleUnit.DEGREES, -90);
+            } else if (robot.position.getY(DistanceUnit.INCH) > 0) {
+                newPosition = new Pose2D(DistanceUnit.INCH, -24+7.5, 70-10, AngleUnit.DEGREES, -90);
+            }
+        } else if (alliance == OpModeEx.Alliance.RED) {
+            if (robot.position.getY(DistanceUnit.INCH) < 0) {
+                newPosition = new Pose2D(DistanceUnit.INCH, 24-7.5, -70+10, AngleUnit.DEGREES, 90);
+            } else if (robot.position.getY(DistanceUnit.INCH) > 0) {
+                newPosition = new Pose2D(DistanceUnit.INCH, 24-7.5, 70-10, AngleUnit.DEGREES, 90);
+            }
+        }
+        return newPosition;
     }
 }

@@ -21,6 +21,6 @@ public class TeleOpEx extends OpModeEx {
     @Override
     public Alliance setAlliance() throws IOException {
         // get from file
-        return Handler.readAlliance();
+        return Alliance.BLUE;
     }
 }

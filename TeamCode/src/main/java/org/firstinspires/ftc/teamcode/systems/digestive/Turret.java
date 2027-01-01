@@ -67,19 +67,19 @@ public class Turret {
         if (alliance == OpModeEx.Alliance.BLUE) {
             // here, x is negative
             if (y > 0) {
-                Pose2D target = new Pose2D(DistanceUnit.INCH, -12.5, 14.5, AngleUnit.RADIANS, 0);
+                Pose2D target = new Pose2D(DistanceUnit.INCH, -13, 19.25, AngleUnit.RADIANS, 0);
                 aim(target);
             } else if (y < 0) {
-                Pose2D target = new Pose2D(DistanceUnit.INCH, -12.5, -14.5, AngleUnit.RADIANS, 0);
+                Pose2D target = new Pose2D(DistanceUnit.INCH, -13, -19.25, AngleUnit.RADIANS, 0);
                 aim(target);
             }
         } else if (alliance == OpModeEx.Alliance.RED) {
             // here, x is positive
             if (y > 0) {
-                Pose2D target = new Pose2D(DistanceUnit.INCH, 12.5, 14.5, AngleUnit.RADIANS, 0);
+                Pose2D target = new Pose2D(DistanceUnit.INCH, 13, 19.25, AngleUnit.RADIANS, 0);
                 aim(target);
             } else if (y < 0) {
-                Pose2D target = new Pose2D(DistanceUnit.INCH, 12.5, -14.5, AngleUnit.RADIANS, 0);
+                Pose2D target = new Pose2D(DistanceUnit.INCH, 13, -19.25, AngleUnit.RADIANS, 0);
                 aim(target);
             }
         }

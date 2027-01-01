@@ -4,12 +4,16 @@ import com.acmerobotics.dashboard.canvas.Canvas;
 import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.sun.tools.javac.code.Attribute;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 import org.firstinspires.ftc.teamcode.opmode.autonomous.AutonomousEx;
 import org.firstinspires.ftc.teamcode.systems.digestive.Shooter;
+import org.firstinspires.ftc.teamcode.utility.commands.DriveCommand;
+
+import dev.frozenmilk.util.collections.Cons;
 
 
 @Autonomous(name = "ShootBot", group = "Bot")
@@ -18,41 +22,60 @@ public class ShootBot extends AutonomousEx {
 
     // all matchstates for this auto
     public enum MatchState {
-        SHOOT,
         POSITION,
+        SHOOT,
+        MANEUVER,
         PARK,
         OVER
     }
 
-
-    // all constants for this auto, pay attention to naming convention "Auto name - Auto state"
-
-    @Override
-    public Pose2D setStart() {
-        return (new Pose2D(DistanceUnit.INCH, -15, -60, AngleUnit.DEGREES, -90));
-    }
     public static class Constants {
+
+        @Config("Shoot Autonomous - Start Constants")
+        public static class Start {
+            public static double x = -23+9;
+            public static double y = -70+9;
+            public static double h = Math.toRadians(-90);
+        }
+
         @Config("Shoot Autonomous - Position Constants")
         public static class Position {
-            public static double x = -40;
-            public static double y = -38;
+            public static double x = 0;
+            public static double y = 1;
+            public static double h = 0;
+            public static double t = 0.5;
         }
 
         @Config("Shoot Autonomous - Shoot Constants")
         public static class Shoot {
-            public static double time = 12;
+            public static double t = 12;
         }
 
-        // TODO: Rearrange update auto states for ShootBot
+        @Config("Shoot Autonomous - Maneuver Constants")
+        public static class Maneuver {
+            public static double x = -1;
+            public static double y = 0;
+            public static double h = 1;
+            public static double t = 0.75;
+        }
 
         @Config("Shoot Autonomous - Park Constants")
         public static class Park {
-            public static double x = -60;
-            public static double y = 30;
+            public static double x = 1;
+            public static double y = -0.1;
+            public static double h = 0;
+            public static double t = 1;
         }
     }
 
-    double coeff;
+    @Override
+    public Pose2D setStart() {
+        if (alliance == Alliance.BLUE) {
+            return (new Pose2D(DistanceUnit.INCH, Constants.Start.x, Constants.Start.y, AngleUnit.RADIANS, Constants.Start.h));
+        } else {
+            return (new Pose2D(DistanceUnit.INCH, -Constants.Start.x, -Constants.Start.y, AngleUnit.RADIANS, -Constants.Start.h));
+        }
+    }
 
     // to hold matchstate
     public MatchState matchState;
@@ -64,12 +87,7 @@ public class ShootBot extends AutonomousEx {
         super.init();
         // assuming blue alliance
         // set matchstate
-        matchState = MatchState.SHOOT;
-
-        coeff = 1;
-        if (alliance == Alliance.RED) {
-            coeff = -1;
-        }
+        matchState = MatchState.POSITION;
     }
 
     // state handling
@@ -77,19 +95,35 @@ public class ShootBot extends AutonomousEx {
     public void stateMachine() {
         switch (matchState) {
             case POSITION:
-                position();
+                if (timer.seconds() <= Constants.Position.t) {
+                    position();
+                } else {
+                    nextState();
+                }
                 break;
 
             case SHOOT:
-                if (timer.seconds() <= Constants.Shoot.time) {
+                if (timer.seconds() <= Constants.Shoot.t) {
                     shoot();
                 } else {
                     nextState();
                 }
                 break;
 
+            case MANEUVER:
+                if (timer.seconds() <= Constants.Maneuver.t) {
+                    maneuver();
+                } else {
+                    nextState();
+                };
+                break;
+
             case PARK:
-                park();
+                if (timer.seconds() <= Constants.Park.t) {
+                    park();
+                } else {
+                    nextState();
+                }
                 break;
 
             case OVER:
@@ -108,14 +142,18 @@ public class ShootBot extends AutonomousEx {
         switch (matchState) {
             case POSITION:
                 // set matchstate to next
-                matchState = MatchState.PARK;
+                matchState = MatchState.SHOOT;
                 // break code
                 break;
 
             case SHOOT:
                 // update matchstate
-                matchState = MatchState.POSITION;
+                matchState = MatchState.MANEUVER;
                 // break code
+                break;
+
+            case MANEUVER:
+                matchState = MatchState.PARK;
                 break;
 
             case PARK:
@@ -131,9 +169,10 @@ public class ShootBot extends AutonomousEx {
         // dashboard
         dashboard();
 
-        if (robot.drive.straightToXY(robot.position, new Pose2D(DistanceUnit.INCH, coeff * Constants.Position.x, coeff * Constants.Position.y, AngleUnit.RADIANS, 0))) {
-            nextState();
-        }
+        DriveCommand command = new DriveCommand(Constants.Position.x, Constants.Position.y, Constants.Position.h, 1);
+        robot.drive.fieldCentric(command, robot.position);
+
+        robot.shooter.run();
     }
 
 
@@ -144,45 +183,25 @@ public class ShootBot extends AutonomousEx {
         robot.shooter.run();
         // smart run the transfer (only if shooter is up to speed)
         robot.kickup.smartRun();
+        // turret aim
+        robot.turret.aimHive(alliance);
         // dashboard
         dashboard();
+    }
+
+    public void maneuver() {
+        dashboard();
+        DriveCommand command = new DriveCommand(Constants.Maneuver.x, Constants.Maneuver.y, Constants.Maneuver.h, 1);
+        robot.drive.fieldCentric(command, robot.position);
     }
 
     public void park() {
         // dashboard
         dashboard();
 
-        if (robot.drive.straightToXY(robot.position, new Pose2D(DistanceUnit.INCH, coeff * Constants.Park.x, coeff * Constants.Park.y, AngleUnit.RADIANS, 0))) {
-            nextState();
-        }
-        // ds
-        dashboard();
-    }
+        DriveCommand command = new DriveCommand(Constants.Park.x, Constants.Park.y, Constants.Park.h, 1);
+        robot.drive.fieldCentric(command, robot.position);
 
-    // dashboard method
-    @Override
-    public void dashboard() {
-        // create the stuff
-        TelemetryPacket packet = new TelemetryPacket();
-        Canvas fieldOverlay = packet.fieldOverlay();
-
-        // shooter data
-        packet.put("Shooter RPM", robot.shooter.getRPM());
-        packet.put("Shooter Target", Shooter.ShooterConsts.speed);
-        packet.put("Max RPM", robot.hardware.shooterMotor.getMotorType().getMaxRPM());
-
-        telemetry.addData("Shooter RPM", robot.shooter.getRPM());
-        telemetry.addData("Shooter Target", Shooter.ShooterConsts.speed);
-
-        telemetry.addData("State", matchState);
-        telemetry.addData("Timer", matchTimer);
-        telemetry.addData("Alliance", alliance);
-
-        packet.put("State", matchState);
-        packet.put("Alliance", alliance);
-
-        // send the telemetry packet
-        dashboard.sendTelemetryPacket(packet);
     }
 }
 

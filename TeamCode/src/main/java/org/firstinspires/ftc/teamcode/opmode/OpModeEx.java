@@ -56,6 +56,13 @@ public class OpModeEx extends OpMode {
         }
         input = new ControllerInput(gamepad1, gamepad2);
         output = new ControllerOutput(gamepad1, gamepad2);
+
+        // define alliance
+        try {
+            alliance = setAlliance();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @Override
