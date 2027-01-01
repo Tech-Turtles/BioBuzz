@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.opmode.teleop.programs;
 
+import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.opmode.teleop.TeleOpEx;
@@ -7,6 +8,11 @@ import org.firstinspires.ftc.teamcode.systems.digestive.Shooter;
 
 @TeleOp(name = "GameBot", group = "Bot")
 public class GameBot extends TeleOpEx {
+
+    @Config("Delete this")
+    public static class Constants {
+        public static double aim_anyways = -1;
+    }
 
     @Override
     public void loop() {
@@ -35,7 +41,7 @@ public class GameBot extends TeleOpEx {
         }
 
         // turret code - TESTING TESTING TESTING
-        if (gamepad2.right_bumper) {
+        if (gamepad2.right_bumper||(Constants.aim_anyways == 1)) {
             robot.turret.aimHive(alliance);
         } else {
             robot.hardware.turretServo.setPosition(0.5);

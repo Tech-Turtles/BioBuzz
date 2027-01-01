@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.opmode;
 
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.canvas.Canvas;
+import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
@@ -101,7 +102,6 @@ public class OpModeEx extends OpMode {
         TelemetryPacket packet = new TelemetryPacket();
         Canvas fieldOverlay = packet.fieldOverlay();
         fieldOverlay.drawImage("images/biobuzz_field.png", 0, 0, 144, 144);
-        field
         // get the odometry data
         double x = robot.position.getX(DistanceUnit.INCH);
         double y = robot.position.getY(DistanceUnit.INCH);

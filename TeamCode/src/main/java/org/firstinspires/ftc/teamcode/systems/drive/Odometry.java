@@ -97,15 +97,15 @@ public class Odometry {
         Pose2D newPosition = new Pose2D(DistanceUnit.INCH, robot.position.getX(DistanceUnit.INCH), robot.position.getY(DistanceUnit.INCH), AngleUnit.DEGREES, robot.position.getHeading(AngleUnit.DEGREES));
         if (alliance == OpModeEx.Alliance.BLUE) {
             if (robot.position.getY(DistanceUnit.INCH) < 0) {
-                newPosition = new Pose2D(DistanceUnit.INCH, -7.5, -48, AngleUnit.DEGREES, -90);
+                newPosition = new Pose2D(DistanceUnit.INCH, 24-7.5, -48, AngleUnit.DEGREES, -90);
             } else if (robot.position.getY(DistanceUnit.INCH) > 0) {
-                newPosition = new Pose2D(DistanceUnit.INCH, -7.5, 48, AngleUnit.DEGREES, 90);
+                newPosition = new Pose2D(DistanceUnit.INCH, 24-7.5, 48, AngleUnit.DEGREES, 90);
             }
         } else if (alliance == OpModeEx.Alliance.RED) {
             if (robot.position.getY(DistanceUnit.INCH) > 0) {
-                newPosition = new Pose2D(DistanceUnit.INCH, 7.5, -48, AngleUnit.DEGREES, -90);
+                newPosition = new Pose2D(DistanceUnit.INCH, 24-7.5, -48, AngleUnit.DEGREES, -90);
             } else if (robot.position.getY(DistanceUnit.INCH) > 0) {
-                newPosition = new Pose2D(DistanceUnit.INCH, 7.5, 48, AngleUnit.DEGREES, 90);
+                newPosition = new Pose2D(DistanceUnit.INCH, 24-7.5, 48, AngleUnit.DEGREES, 90);
             }
         }
         return newPosition;
